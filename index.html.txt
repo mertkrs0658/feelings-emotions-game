@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feelings & Emotions Game</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #f6f9f8, #dfeee7);
+    margin: 0;
+    padding: 20px;
+    color: #1d2b36;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+.subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+.question {
+    background: #f3f8f5;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #c7ddd2;
+    margin-top: 10px;
+    font-size: 16px;
+}
+button {
+    display: block;
+    margin: 30px auto;
+    background: #2f7d67;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+button:hover {
+    background: #256654;
+}
+#result {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+.score {
+    text-align: center;
+    font-size: 28px;
+    color: #2f7d67;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>FEELINGS & EMOTIONS</h1>
+<p class="subtitle">Solve the crossword clues and earn points!</p>
+
+<div class="question">
+1. Wanting to know or learn more about something.
+<input id="q1" placeholder="Your answer">
+</div>
+
+<div class="question">
+2. Feeling calm and not worried.
+<input id="q2" placeholder="Your answer">
+</div>
+
+<div class="question">
+3. Feeling afraid of danger or something bad.
+<input id="q3" placeholder="Your answer">
+</div>
+
+<div class="question">
+4. Feeling good and smiling because something is nice.
+<input id="q4" placeholder="Your answer">
+</div>
+
+<div class="question">
+5. Feeling good because you or someone did something well.
+<input id="q5" placeholder="Your answer">
+</div>
+
+<div class="question">
+6. Feeling unhappy because you are alone.
+<input id="q6" placeholder="Your answer">
+</div>
+
+<div class="question">
+7. Feeling that something is not fun or interesting.
+<input id="q7" placeholder="Your answer">
+</div>
+
+<div class="question">
+8. Feeling unhappy or wanting to cry.
+<input id="q8" placeholder="Your answer">
+</div>
+
+<div class="question">
+9. Feeling very happy and full of energy.
+<input id="q9" placeholder="Your answer">
+</div>
+
+<div class="question">
+10. Not understanding what is happening.
+<input id="q10" placeholder="Your answer">
+</div>
+
+<div class="question">
+11. Feeling afraid or unsure before doing something.
+<input id="q11" placeholder="Your answer">
+</div>
+
+<div class="question">
+12. Feeling upset and wanting to shout or complain.
+<input id="q12" placeholder="Your answer">
+</div>
+
+<div class="question">
+13. Feeling something you didn't expect.
+<input id="q13" placeholder="Your answer">
+</div>
+
+<div class="question">
+14. Feeling thankful for something someone did for you.
+<input id="q14" placeholder="Your answer">
+</div>
+
+<button onclick="checkAnswers()">Check My Answers</button>
+
+<div class="score" id="score"></div>
+<div id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    const answers = {
+        q1: 'curious',
+        q2: 'relaxed',
+        q3: 'scared',
+        q4: 'happy',
+        q5: 'proud',
+        q6: 'lonely',
+        q7: 'bored',
+        q8: 'sad',
+        q9: 'excited',
+        q10: 'confused',
+        q11: 'nervous',
+        q12: 'angry',
+        q13: 'surprised',
+        q14: 'grateful'
+    };
+
+    let score = 0;
+
+    for (let key in answers) {
+        let userAnswer = document.getElementById(key).value.toLowerCase().trim();
+
+        if (userAnswer === answers[key]) {
+            score += 10;
+        }
+    }
+
+    document.getElementById('score').innerHTML = `Your Score: ${score}/140`;
+
+    if (score === 140) {
+        document.getElementById('result').innerHTML = '🎉 Congratulations! Perfect Score! 🎉';
+    } else if (score >= 90) {
+        document.getElementById('result').innerHTML = '👏 Great Job!';
+    } else {
+        document.getElementById('result').innerHTML = '🙂 Keep Trying!';
+    }
+}
+</script>
+</body>
+</html>
